@@ -3,6 +3,9 @@
 
 import os
 
+# Competition limit: the written entry must stay within 1,000 characters.
+MAX_ENTRY_CHARS = 1000
+
 ENTRY = """One Pound, One Perfect Banana Cake
 Tender, golden, banana-fragrant.
 1 lb (454g) each: plain flour, soft unsalted butter, caster sugar, eggs in shell (~8 large), peeled very ripe black-speckled bananas. Plus 2 tsp (8g) baking powder, 1 tsp (6g) salt, 2 tsp (10ml) vanilla.
@@ -16,6 +19,9 @@ Tips: 1) Moist: don't overbake; wrap cooled overnight. 2) Even rise: room-temp b
 
 
 def main() -> None:
+    # Equal one-pound weights keep the crumb tender and the recipe memorable.
+    if len(ENTRY) > MAX_ENTRY_CHARS:
+        raise ValueError(f"entry is {len(ENTRY)} chars, limit is {MAX_ENTRY_CHARS}")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
